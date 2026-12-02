@@ -1,18 +1,25 @@
-# Barber Booking - QR Test Page
+# Qass - Barber Booking Platform
 
-A single static page used to validate one hypothesis for a barber-booking
-product idea: **will customers scan a QR code at a barber shop to book a slot?**
+Marketing + prototype site for a QR-code booking platform for barber shops in Egypt.
 
-This is a test artifact, not the product. It is intentionally a plain static
-page with no backend.
+## The single link (one link, one QR)
 
-## What it does
-- Shows a shop name and a few bookable time slots.
-- Lets a visitor pick a slot and tap **Confirm booking** (deposit is a demo stub).
-- Offers a **Walk in** option, to keep walk-in behavior visible.
+- **Live site:** https://7khattab.github.io/barber-qr-test/
+- **QR image:** `qr-project.png` (decodes to the link above)
 
-## Live
-GitHub Pages serves `index.html` as the root.
+This one link is the project's public face. As the project updates, this link
+always shows the latest - just push and GitHub Pages rebuilds.
+
+## Pages
+
+| File | What it is |
+|---|---|
+| `index.html` | The marketing landing page (site root - the single link). |
+| `demo.html` | The working booking-page prototype a QR opens to. |
+| `qr-generator.html` | Tool: paste any link -> get a QR (for per-client QRs later). |
+| `qr-test-page.html` | Original test copy of the booking page. |
+| `qr-project.png` | The QR for this site's single link. |
 
 ## Note
-Demo only. The deposit gateway and per-shop tracking are stubs.
+Demo/prototype only. The deposit gateway and tracking are stubs. Market figures
+on the landing page are research estimates, not official statistics.
