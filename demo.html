@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book your cut - [Shop Name]</title>
+<style>
+  :root{--bg:#0e0f13;--card:#181a20;--acc:#c8a15a;--txt:#f2f2f2;--mut:#9aa0aa}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{background:var(--card);border:1px solid #262a33;border-radius:18px;max-width:420px;width:100%;padding:28px 24px;text-align:center}
+  .logo{font-size:46px}
+  h1{font-size:22px;margin:14px 0 6px}
+  .shop{color:var(--acc);font-weight:600}
+  p.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+  .slot{background:#22252e;border:1px solid #2f3440;border-radius:12px;padding:14px 8px;font-size:15px;cursor:pointer;transition:.15s}
+  .slot:hover,.slot.sel{border-color:var(--acc);background:#2a2620}
+  .btn{display:block;width:100%;background:var(--acc);color:#1a1408;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+  .walk{background:transparent;color:var(--mut);font-weight:500;border:1px solid #2f3440;margin-top:10px}
+  .note{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.5}
+  .ok{display:none;padding:20px 0}
+  .ok.show{display:block}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="form">
+    <div class="logo">&#128136;</div>
+    <h1>Book your cut at <span class="shop">[SHOP NAME]</span></h1>
+    <p class="sub">Pick a time, or just walk in. No app needed.</p>
+    <div class="slots">
+      <div class="slot" data-t="10:30">10:30</div>
+      <div class="slot" data-t="11:15">11:15</div>
+      <div class="slot" data-t="12:00">12:00</div>
+      <div class="slot" data-t="13:30">13:30</div>
+      <div class="slot" data-t="17:00">17:00</div>
+      <div class="slot" data-t="18:00">18:00</div>
+    </div>
+    <button class="btn" onclick="book()">Confirm booking (EGP 20 deposit)</button>
+    <button class="btn walk" onclick="walkin()">No thanks, I'll walk in</button>
+    <div class="note">Deposit refunded if you cancel 12h before. Forfeited on no-show &gt;15 min. Walk-in always welcome.</div>
+  </div>
+  <div class="ok" id="ok"><div class="logo">&#9989;</div><h1>Booked!</h1><p class="sub" id="okmsg"></p></div>
+</div>
+<script>
+  // UTM/shOP tagging for tracking (UTM_SOURCE placeholder replaced per shop)
+  const SHOP = "[SHOP NAME]";
+  let sel = null;
+  document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');sel=s.dataset.t;});
+  function book(){
+    if(!sel){alert('Pick a time first');return;}
+    // TRACK EVENT: replace with GA beacon / Google Form / Google Sheets webhook
+    track('booking_started', sel);
+    document.getElementById('form').style.display='none';
+    document.getElementById('ok').classList.add('show');
+    document.getElementById('okmsg').textContent='Slots for '+SHOP+' at '+sel+'. (Demo - wire deposit gateway here.)';
+  }
+  function walkin(){
+    track('chose_walkin', 'none');
+    document.getElementById('okmsg').textContent='See you soon - walk in any time.';
+    document.getElementById('form').style.display='none';
+    document.getElementById('ok').classList.add('show');
+  }
+  function track(ev, val){
+    // Replace this with real analytics. Cheapest: GA4 gtag event, or fetch() to a Google Form.
+    console.log('[TRACK]', SHOP, ev, val, new Date().toISOString());
+    // Example GA4 (uncomment after adding tag):
+    // if(window.gtag) gtag('event', ev, {shop: SHOP, slot: val});
+  }
+</script>
+</body>
+</html>

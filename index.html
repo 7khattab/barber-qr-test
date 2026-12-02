@@ -3,71 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book your cut - [Shop Name]</title>
+<title>Qass - Smart Booking for Barber Shops in Egypt</title>
+<meta name="description" content="Scan a QR, book your barber, skip the wait. A booking platform built for Egyptian barber shops.">
 <style>
-  :root{--bg:#0e0f13;--card:#181a20;--acc:#c8a15a;--txt:#f2f2f2;--mut:#9aa0aa}
+  :root{--bg:#0b0c10;--card:#16181f;--acc:#c8a15a;--acc2:#e6c98a;--txt:#f3f4f6;--mut:#9aa0aa;--line:#252833}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{background:var(--card);border:1px solid #262a33;border-radius:18px;max-width:420px;width:100%;padding:28px 24px;text-align:center}
-  .logo{font-size:46px}
-  h1{font-size:22px;margin:14px 0 6px}
-  .shop{color:var(--acc);font-weight:600}
-  p.sub{color:var(--mut);font-size:14px;margin-bottom:22px}
-  .slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-  .slot{background:#22252e;border:1px solid #2f3440;border-radius:12px;padding:14px 8px;font-size:15px;cursor:pointer;transition:.15s}
-  .slot:hover,.slot.sel{border-color:var(--acc);background:#2a2620}
-  .btn{display:block;width:100%;background:var(--acc);color:#1a1408;border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
-  .walk{background:transparent;color:var(--mut);font-weight:500;border:1px solid #2f3440;margin-top:10px}
-  .note{color:var(--mut);font-size:12px;margin-top:16px;line-height:1.5}
-  .ok{display:none;padding:20px 0}
-  .ok.show{display:block}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  /* nav */
+  nav{position:sticky;top:0;background:rgba(11,12,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.5px}
+  .brand span{color:var(--acc)}
+  nav .links{display:flex;gap:22px;font-size:14px;color:var(--mut)}
+  nav .links a:hover{color:var(--txt)}
+  .cta{background:var(--acc);color:#1a1408;padding:10px 18px;border-radius:10px;font-weight:700;font-size:14px}
+  /* hero */
+  header{padding:84px 0 64px;text-align:center;position:relative}
+  .badge{display:inline-block;border:1px solid var(--line);color:var(--acc);font-size:12.5px;padding:6px 14px;border-radius:999px;margin-bottom:22px}
+  h1{font-size:clamp(32px,6vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--acc)}
+  header p.lead{color:var(--mut);font-size:clamp(15px,2.2vw,19px);max-width:620px;margin:20px auto 0}
+  .hero-cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{background:var(--acc);color:#1a1408;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15px}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:600}
+  /* stat strip */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:64px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 16px;text-align:center}
+  .stat b{display:block;font-size:26px;color:var(--acc)}
+  .stat span{font-size:12.5px;color:var(--mut)}
+  /* sections */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(24px,4vw,34px);font-weight:800;text-align:center;letter-spacing:-.3px}
+  h2 + .sub{color:var(--mut);text-align:center;max-width:560px;margin:14px auto 0;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px}
+  .feat .ic{font-size:26px}
+  .feat h3{font-size:17px;margin:14px 0 8px}
+  .feat p{color:var(--mut);font-size:14px}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 22px;position:relative}
+  .step .n{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#1a1408;display:flex;align-items:center;justify-content:center;font-weight:800}
+  .step h3{font-size:16px;margin:16px 0 8px}
+  .step p{color:var(--mut);font-size:14px}
+  /* status */
+  .status{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-top:34px}
+  .status h3{font-size:18px;margin-bottom:16px}
+  .status ul{list-style:none;display:grid;gap:12px}
+  .status li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+  .done{background:#2ecc71}.wip{background:var(--acc)}.todo{background:#3a3f4d}
+  .status .meta{color:var(--mut);font-size:12px;margin-top:20px}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--mut);font-size:13px;text-align:center}
+  @media(max-width:760px){.grid,.steps{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}nav .links{display:none}}
 </style>
 </head>
 <body>
-<div class="card">
-  <div id="form">
-    <div class="logo">&#128136;</div>
-    <h1>Book your cut at <span class="shop">[SHOP NAME]</span></h1>
-    <p class="sub">Pick a time, or just walk in. No app needed.</p>
-    <div class="slots">
-      <div class="slot" data-t="10:30">10:30</div>
-      <div class="slot" data-t="11:15">11:15</div>
-      <div class="slot" data-t="12:00">12:00</div>
-      <div class="slot" data-t="13:30">13:30</div>
-      <div class="slot" data-t="17:00">17:00</div>
-      <div class="slot" data-t="18:00">18:00</div>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Qass<span>.</span></div>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#why">Why us</a>
+      <a href="#status">Status</a>
+      <a href="#demo">Demo</a>
     </div>
-    <button class="btn" onclick="book()">Confirm booking (EGP 20 deposit)</button>
-    <button class="btn walk" onclick="walkin()">No thanks, I'll walk in</button>
-    <div class="note">Deposit refunded if you cancel 12h before. Forfeited on no-show &gt;15 min. Walk-in always welcome.</div>
+    <a class="cta" href="#demo">Try the demo</a>
   </div>
-  <div class="ok" id="ok"><div class="logo">&#9989;</div><h1>Booked!</h1><p class="sub" id="okmsg"></p></div>
-</div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="badge">Barber booking - built for Egypt</div>
+    <h1>Scan. Book. <em>Skip the wait.</em></h1>
+    <p class="lead">A QR code at the shop opens a booking page in seconds - pick your barber and time, or just walk in. No app to install.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#demo">Try the booking demo</a>
+      <a class="btn ghost" href="#how">See how it works</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>2M+</b><span>barber shops in Egypt*</span></div>
+      <div class="stat"><b>90%</b><span>still informal / offline*</span></div>
+      <div class="stat"><b>0 EGP</b><span>to try - no app needed</span></div>
+      <div class="stat"><b>20 EGP</b><span>optional deposit, optional</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="sub">Three steps, no friction. Walk-in stays welcome the whole time.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Scan the QR</h3><p>Each shop has one QR code on the door or counter. Scanning opens its booking page - no download.</p></div>
+      <div class="step"><div class="n">2</div><h3>Pick barber & time</h3><p>See real availability, choose your barber and service, and book a slot. Optionally pay a small deposit to lock it in.</p></div>
+      <div class="step"><div class="n">3</div><h3>Show up - or walk in</h3><p>Get a confirmation. Didn't book? Walk in any time. Booking is an option, never a requirement.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <h2>Why this one</h2>
+    <p class="sub">No other platform in Egypt combines all four. That is the whole bet.</p>
+    <div class="grid">
+      <div class="feat"><div class="ic">&#128241;</div><h3>QR, not an app</h3><p>Customers book from the phone they already have, in their browser. No install, no signup friction.</p></div>
+      <div class="feat"><div class="ic">&#128176;</div><h3>Deposit kills no-shows</h3><p>An optional EGP 20 deposit protects the barber's time. Optional per shop - never forced.</p></div>
+      <div class="feat"><div class="ic">&#128694;</div><h3>Walk-in always allowed</h3><p>We don't force a new behavior. Walk-in regulars are untouched; booking is a bonus.</p></div>
+      <div class="feat"><div class="ic">&#128172;</div><h3>WhatsApp, not SMS</h3><p>Confirmations through the channel Egyptians actually use - and far cheaper than SMS.</p></div>
+      <div class="feat"><div class="ic">&#128181;</div><h3>Cash-friendly</h3><p>Free setup, no mandatory subscription. Deposit can be paid cash at the shop. Built for how Egypt pays.</p></div>
+      <div class="feat"><div class="ic">&#128202;</div><h3>Owner dashboard</h3><p>Barbers, services, bookings and revenue in one simple view for the shop owner.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <h2>Project status</h2>
+    <p class="sub">Live progress - this page is updated as the project moves.</p>
+    <div class="status">
+      <h3>Where we are right now</h3>
+      <ul>
+        <li><span class="dot done"></span><div><b>Business discovery complete</b> - market, competitors, business model, financials, and a verdict: <b>investigate further</b>.</div></li>
+        <li><span class="dot done"></span><div><b>Validation kit built</b> - QR test page, shop interview script, customer survey, experiment tracker.</div></li>
+        <li><span class="dot wip"></span><div><b>Validation experiments</b> - testing whether customers really scan a QR, and whether shops accept a deposit. <i>Next.</i></div></li>
+        <li><span class="dot todo"></span><div><b>MVP build</b> - 8-week PWA build, only if validation passes.</div></li>
+        <li><span class="dot todo"></span><div><b>First 20-50 shops onboarded</b> - cash-flow positive target by day 90.</div></li>
+      </ul>
+      <div class="meta" id="updated">Last updated: see commit history.</div>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Try it</h2>
+    <p class="sub">This is the working booking-page prototype - the same page a QR would open to.</p>
+    <div class="hero-cta">
+      <a class="btn" href="demo.html">Open the booking demo</a>
+      <a class="btn ghost" href="qr-generator.html">Make your own QR</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand" style="margin-bottom:10px">Qass<span>.</span></div>
+    <div>Barber booking &amp; shop management - Egypt.</div>
+    <div style="margin-top:10px;font-size:12px">* Market figures are research estimates, not official statistics.</div>
+  </div>
+</footer>
+
 <script>
-  // UTM/shOP tagging for tracking (UTM_SOURCE placeholder replaced per shop)
-  const SHOP = "[SHOP NAME]";
-  let sel = null;
-  document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));s.classList.add('sel');sel=s.dataset.t;});
-  function book(){
-    if(!sel){alert('Pick a time first');return;}
-    // TRACK EVENT: replace with GA beacon / Google Form / Google Sheets webhook
-    track('booking_started', sel);
-    document.getElementById('form').style.display='none';
-    document.getElementById('ok').classList.add('show');
-    document.getElementById('okmsg').textContent='Slots for '+SHOP+' at '+sel+'. (Demo - wire deposit gateway here.)';
-  }
-  function walkin(){
-    track('chose_walkin', 'none');
-    document.getElementById('okmsg').textContent='See you soon - walk in any time.';
-    document.getElementById('form').style.display='none';
-    document.getElementById('ok').classList.add('show');
-  }
-  function track(ev, val){
-    // Replace this with real analytics. Cheapest: GA4 gtag event, or fetch() to a Google Form.
-    console.log('[TRACK]', SHOP, ev, val, new Date().toISOString());
-    // Example GA4 (uncomment after adding tag):
-    // if(window.gtag) gtag('event', ev, {shop: SHOP, slot: val});
-  }
+  // show last commit time if the API is reachable (public repo)
+  fetch('https://api.github.com/repos/7khattab/barber-qr-test/commits?per_page=1')
+    .then(r=>r.json()).then(d=>{
+      if(Array.isArray(d) && d[0]){
+        const t = new Date(d[0].commit.committer.date);
+        document.getElementById('updated').textContent = 'Last updated: ' + t.toLocaleString();
+      }
+    }).catch(()=>{});
 </script>
 </body>
 </html>
